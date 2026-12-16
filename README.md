@@ -1,5 +1,5 @@
 # LoopyOS
-A Web-Based OS (sim)
+A browser-based OS
 
 Honestly, I have no idea. I kinda found this project and thought it was kinda cool, if not a bit broken. Wanted to fix it.
 
