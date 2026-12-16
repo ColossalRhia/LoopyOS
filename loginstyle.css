@@ -1,29 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
 body{
-    background-image: url("https://ckstudios2018.github.io/LoopyOS/backgrounds/Web_1920_1.png");
-    height: 100vh;
-    background-size: cover;
-    background-position: center;
+    background-image: url("/backgrounds/Web_1920_1.png");
+    font-family: "Poppins", semi-bold;
 }
 
 .login-page{
     width: 360px;
     padding: 10% 0 0;
     margin: auto;
-    border-radius: 10%;
+    border-radius: 16px;
 }
 
-.form{
+.login-modal-container {
     position: relative;
     z-index: 1;
-    background: #00EBA2;
+    backdrop-filter: blur(15px);
+    background: color-mix(in srgb, #00EBA2 40%, transparent);
     max-width: 360px;
     margin: 0 auto 100px;
     padding: 45px;
     border-radius: 15px;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.1);
 }
 
-.form input{
-    font-family: "Poppins", semi-bold;
+.login-modal {
+    text-align: center;
+    color: #f2f2f2;
+}
+
+.login-modal input {
     outline: 1;
     background: #f2f2f2;
     width: 100%;
@@ -33,13 +40,15 @@ body{
     box-sizing: border-box;
     font-size: 14px;
     border-radius: 10px;
+    text-align: center;
 }
 
-.form button{
+.login-modal a {
+    display: block;
     font-family: "Poppins", semibold;
     text-transform: uppercase;
     outline: 0;
-    background: #6FBF8B;
+    background: #4a86b5;
     width: 100%;
     border: 0;
     padding: 15px;
@@ -47,23 +56,12 @@ body{
     font-size: 14px;
     cursor: pointer;
     border-radius: 10px;
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
 }
 
-.form button:hover,.form button:active{
-    background: #7EF991;
-}
-
-.form .message{
-    margin: 15px 0 0;
-    color: #000000;
-    font-size: 12px;
-}
-
-.form .message a{
-    color: #000000
-    text-decoration;
-}
-
-.form .register-form{
-    display: none;
+.login-modal a:hover {
+    background: color-mix(in srgb, #4a86b5, black 15%);
 }

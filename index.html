@@ -2,7 +2,7 @@
 <html lang="en-US">
     <head>
         <meta charset="UTF-8">
-        <title>LoopyOS 1993 Login | CKS.GOV</title>
+        <title>LoopyOS Refit | Login</title>
         <meta name="description" content="Enjoy an OS that's completely in your browser. Welcome, to LoopyWebOS">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta http-equiv="Cache-control" content="public">
@@ -10,30 +10,13 @@
     </head>
     <body>
         <div class="login-page">
-        <div class="form">
-            <form class="register-form" action="https://ckstudios2018.github.io/LoopyOS/os">
-                <input type="text" placeholder="Name"/>
-                <input type="password" placeholder="Password"/>
-                <input type="email" placeholder="Email"/>
-                    <button>Create Account</button>
-                <p class="message">Allready Registered? <a href="#">Login</a></p>
-            </form>
-
-            <form class="login-form" action="https://ckstudios2018.github.io/LoopyOS/os">
-                <input type="text" placeholder="Email"/>
-                <input type="password" placeholder="Password"/>
-                <button>Login</button>
-                <p class="message">New Member? <a href="#">Register</a></p>
-            </form>
+            <div class="login-modal-container">
+                <div class="login-modal">
+                    <h1>LoopyOS <span style="text-decoration: underline;">Refit</span></h1>
+                    <input type="text" name="username" id="username-input" placeholder="username">
+                    <a href="/os">Login</a>
+                </div>
+            </div>
         </div>
-        </div>
-        <script src='https://code.jquery.com/jquery-3.2.1.min.js'>
-        </script>
-
-        <script>
-            $('.message a').click(function(){
-                $('form').animate({height: "toggle", opacity:   "toggle"}, "slow");
-            });
-        </script>
     </body>
 </html>
