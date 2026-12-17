@@ -14,22 +14,27 @@
                 <div class="login-modal">
                     <h1>LoopyOS <span style="text-decoration: underline;">Refit</span></h1>
                     <input type="text" name="username" id="username-input" placeholder="username">
-                    <button onclick="leaveLogin()">login</button>
+                    <button onclick="leaveLogin()" class="loginBtn">login</button>
                 </div>
             </div>
         </div>
         <script>
             const card = document.querySelector('.login-modal-container');
-
+            
             function leaveLogin(next) {
-                console.log('click')
-                card.classList.add('leaving');
-                console.log('1a')
-                card.addEventListener('animationend', (e) => {
-                    if (e.animationName !== 'slide-out') return;
-                    card.remove();
-                    window.location.href = "/LoopyOS/os";
-                });
+                const username = document.getElementById("username-input").value.trim();
+                console.log(username);
+                if (!username) {
+                    document.querySelector('.login-modal').innerHTML += '<p style="background-color: red; color: black; font-weight: 600; padding: 4px;">You need to enter your username</p>';
+                } else {
+                    localStorage.setItem("username", username);
+                    card.classList.add('leaving');
+                    card.addEventListener('animationend', (e) => {
+                        if (e.animationName !== 'slide-out') return;
+                        card.remove();
+                        window.location.href = "/LoopyOS/os";
+                    });
+                }
             }
         </script>
     </body>

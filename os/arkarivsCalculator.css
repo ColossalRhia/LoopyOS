@@ -1,0 +1,59 @@
+:root {
+    --ark-background: #191724;
+    --ark-surface: #1f1d2e;
+    --ark-overlay: #26233a;
+    --ark-text: #e0def4;
+    --ark-pine: #31748f;
+    --ark-muted: #21202e;
+    /*
+        Theme: Rosé Pine 
+    */
+}
+
+.ark-calculadora {
+    width: 280px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: color-mix(in srgb, var(--ark-surface) 25%, transparent);
+    backdrop-filter: blur(25px);
+    border-radius: 16px;
+}
+
+.ark-pantalla {
+    background-color: var(--ark-text);
+    color: black;
+    font-size: 32px;
+    text-align: right;
+    padding: 15px;
+    border-radius: 8px;
+    overflow: scroll;
+}
+
+.ark-botones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.ark-botones button {
+    padding: 15px;
+    font-size: 20px;
+    background-color: var(--ark-overlay);
+    color: var(--ark-text);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.ark-botones button:hover {
+    background-color: color-mix(in srgb, var(--ark-overlay) 75%, white);
+}
+
+.ark-botones button:active {
+    transform: translateY(2px);
+}
+
+.ark-igual {
+    grid-column: 1 / -1;
+}

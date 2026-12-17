@@ -28,6 +28,95 @@
                 </svg>
             </button>
         </nav>
+        <div>
+            <h2 id="wlchead"></h2>
+        </div>
+        <div id="windows">
+            <section class="window" id="win-calculator" hidden>
+                <header class="titlebar">
+                <span>Calculator</span>
+                <button class="win-close" aria-label="Close"></button>
+                </header>
+                <div class="win-body">
+                <div class="ark-calculadora">
+                    <div class="ark-pantalla" id="ark-pantalla">0</div>
+                    <div class="ark-botones">
+                        <button id="ark-btn7">7</button>
+                        <button id="ark-btn8">8</button>
+                        <button id="ark-btn9">9</button>
+                        <button id="ark-btnDividir">÷</button>
+                        <button id="ark-btn4">4</button>
+                        <button id="ark-btn5">5</button>
+                        <button id="ark-btn6">6</button>
+                        <button id="ark-btnMultiplicar">×</button>
+                        <button id="ark-btn1">1</button>
+                        <button id="ark-btn2">2</button>
+                        <button id="ark-btn3">3</button>
+                        <button id="ark-btnRestar">-</button>
+                        <button id="ark-btnLimpiar">C</button>
+                        <button id="ark-btn0">0</button>
+                        <button id="ark-btnDecimal">.</button>
+                        <button id="ark-btnSumar">+</button>
+                        <button class="ark-igual" id="ark-btnIgual">=</button>
+                    </div>
+                    <script src="arkarivsCalculator.js"></script>
+                    <script src="/os/arkarivsCalculator.js"></script>
+                    <link rel="stylesheet" href="arkarivsCalculator.css">
+                    <link rel="stylesheet" href="/os/arkarivsCalculator.css">
+                </div>
+                </div>
+            </section>
+            <section class="window" id="win-store" hidden>
+                <header class="titlebar">
+                <span>App Store</span>
+                <button class="win-close" aria-label="Close"></button>
+                </header>
+                <div class="win-body"><h3>WIP, come back soon!</h3></div>
+            </section>
+        </div>
+        <script>
+            const username = localStorage.getItem("username");
+            const headerW = document.getElementById("wlchead");
+            headerW.innerText = `Welcome back, ${username}`;
+
+            let zTop = 100;
+            const bringToFront = (win) => { win.style.zIndex = ++zTop; };
+
+            function openApp(name) {
+            const win = document.getElementById(`win-${name}`);
+            win.hidden = false;
+            bringToFront(win);
+            }
+
+            document.querySelectorAll('.dock-btn[data-app]').forEach(btn =>
+            btn.addEventListener('click', () => openApp(btn.dataset.app))
+            );
+
+            document.querySelectorAll('.window').forEach(win => {
+            const bar = win.querySelector('.titlebar');
+
+            win.addEventListener('pointerdown', () => bringToFront(win));
+            win.querySelector('.win-close').addEventListener('click', () => { win.hidden = true; });
+
+            bar.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('button')) return;
+                const dx = e.clientX - win.offsetLeft;
+                const dy = e.clientY - win.offsetTop;
+                bar.setPointerCapture(e.pointerId);   // keeps events coming even if the cursor outruns the window
+
+                const move = (ev) => {
+                win.style.left = Math.max(72, ev.clientX - dx) + 'px';   // 72 = sidebar width
+                win.style.top  = Math.max(0,  ev.clientY - dy) + 'px';
+                };
+                const up = () => {
+                bar.removeEventListener('pointermove', move);
+                bar.removeEventListener('pointerup', up);
+                };
+                bar.addEventListener('pointermove', move);
+                bar.addEventListener('pointerup', up);
+            });
+            });
+        </script>
     </main>
 </body>
 </html>
