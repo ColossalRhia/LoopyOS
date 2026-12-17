@@ -61,7 +61,7 @@ main.desktop { margin-left: 72px; }
   touch-action: none;            /* lets touch drag work with pointer events */
 }
 .titlebar:active { cursor: grabbing; }
-.win-close { border: none; background: red; color: red !important; border-radius: 50%; font-size: 20px; color: inherit; cursor: pointer; width: 28px; height: 28px; font-weight: 600; }
+.win-close { border: none; background: red; color: red !important; border-radius: 50%; font-size: 20px; color: inherit; cursor: pointer; width: 18px; height: 18px; font-weight: 600; }
 .win-close:hover { background: rgb(255 25 25 / .45); }
 
 @media (prefers-color-scheme: dark) {

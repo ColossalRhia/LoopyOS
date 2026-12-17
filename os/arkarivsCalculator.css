@@ -12,7 +12,7 @@
 
 .ark-calculadora {
     width: 280px;
-    margin: 30px auto;
+    margin: auto;
     padding: 20px;
     background-color: color-mix(in srgb, var(--ark-surface) 25%, transparent);
     backdrop-filter: blur(25px);
