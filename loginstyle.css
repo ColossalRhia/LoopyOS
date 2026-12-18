@@ -3,6 +3,7 @@
 body{
     background-image: url("/LoopyOS/backgrounds/Web_1920_1.png");
     font-family: "Poppins", semi-bold;
+    background-size: cover;
 }
 
 .login-page{
