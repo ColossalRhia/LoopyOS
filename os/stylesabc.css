@@ -66,7 +66,7 @@ main.desktop { margin-left: 72px; }
 .win-close:hover { background: rgb(255 25 25 / .45); }
 
 .appStores {
-  background-color: linear-gradient(to bottom left, rgb(62, 57, 71), rgb(39, 32, 52));
+  background: linear-gradient(to bottom left, rgb(62, 57, 71), rgb(39, 32, 52));
   color: whitesmoke;
   min-width: 100%;
   min-height: 100%;
@@ -128,7 +128,7 @@ main {
 }
 
 .appletCMS:hover {
-  background: color-mix(in srgb, #21202e 5%, transparent);
+  background: color-mix(in srgb, #21202e 25%, transparent);
 }
 
 .appletCMSContent {

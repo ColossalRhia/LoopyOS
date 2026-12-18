@@ -1,3 +1,5 @@
+
+
 :root {
     --ark-background: #191724;
     --ark-surface: #1f1d2e;
@@ -8,6 +10,10 @@
     /*
         Theme: Rosé Pine 
     */
+}
+
+.ark-calculadora, .ark-calculadora * {
+    font-family: 'Poppins', semi-bold;
 }
 
 .ark-calculadora {
